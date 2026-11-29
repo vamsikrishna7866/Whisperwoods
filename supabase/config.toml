@@ -1,0 +1,2 @@
+[functions.generate-story]
+verify_jwt = false
