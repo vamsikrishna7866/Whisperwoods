@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { FullSetupScreen } from '@/components/SetupBanner';
+import { isSupabaseConfigured } from '@/lib/supabase';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { PlayerProvider } from '@/context/PlayerContext';
 import { LanguageProvider } from '@/context/LanguageContext';
@@ -66,6 +68,10 @@ function AppRoutes() {
 }
 
 export default function App() {
+  if (!isSupabaseConfigured) {
+    return <FullSetupScreen />;
+  }
+
   return (
     <AuthProvider>
       <LanguageProvider>
